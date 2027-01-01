@@ -1,3 +1,4 @@
+import { API_URL, WS_URL } from "../config";
 import * as actionTypes from "../constants/actions";
 import { loadingStates } from "../constants/states";
 
@@ -40,7 +41,7 @@ export const toggleSelectAll = (isSelected) => ({
 	isSelected,
 });
 
-export const connectWS = (url = `${process.env.REACT_APP_WS_URL}/ws`) => ({
+export const connectWS = (url = `${WS_URL}/ws`) => ({
 	type: actionTypes.WEBSOCKET_CONNECT,
 	payload: { url },
 });
@@ -49,7 +50,7 @@ export function fetchPhotos() {
 
 	return (dispatch) => {
 		dispatch(fetchPhotosBegin());
-		return fetch(`${process.env.REACT_APP_API_URL}/`)
+		return fetch(`${API_URL}/`)
 			.then(handleErrors)
 			.then((res) => {
 				return res.json();
@@ -77,7 +78,7 @@ export function shareSelectedPhotos(selectedUnsharedPhotos) {
 					sharePhotoUpdate(photo.id, actionTypes.PENDING_APPROVAL)
 				);
 				return fetch(
-					`${process.env.REACT_APP_API_URL}/website/photos/${photo.id}`,
+					`${API_URL}/website/photos/${photo.id}`,
 					{
 						method: "POST",
 					}
